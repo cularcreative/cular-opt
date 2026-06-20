@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@config '../tailwind.config.ts';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #457F55, #A0B89D, #F8CE4A, #E9765B);
+  background-size: 400% 400%;
+  position: relative;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 50%, rgba(69, 127, 85, 0.4) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(160, 184, 157, 0.4) 0%, transparent 50%),
+              radial-gradient(circle at 40% 20%, rgba(248, 206, 74, 0.3) 0%, transparent 50%),
+              radial-gradient(circle at 90% 10%, rgba(233, 118, 91, 0.3) 0%, transparent 50%);
+  animation: blob 8s infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #457F55, #E9765B, #F8CE4A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.button-glow {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.button-glow:hover {
+  box-shadow: 0 0 20px rgba(69, 127, 85, 0.5);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(160, 184, 157, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(69, 127, 85, 0.6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(69, 127, 85, 0.8);
+}
