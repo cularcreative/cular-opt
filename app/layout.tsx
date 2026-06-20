@@ -14,7 +14,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${montserrat.variable} ${playfairDisplay.variable}`}>
-      <body className="font-sans">
+      <body className="font-sans mesh-gradient">
         {children}
       </body>
     </html>

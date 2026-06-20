@@ -19,6 +19,7 @@ const config: Config = {
         'orange-soft': '#FF8C62',
         text: '#ffffff',
         white: '#FFFFFF',
+        cream: '#EAE6DE',
       },
       animation: {
         'blob': 'blob 8s infinite',

@@ -8,13 +8,13 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="relative bg-gradient-to-br from-primary to-secondary text-white">
+    <footer className="relative overflow-hidden bg-linear-to-br from-primary to-secondary text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="https://cularcreative.com/wp-content/uploads/2024/06/Full-Logo-1024x250.png"
+              src="/images/logo-white.png"
               alt="Cular Creative"
               className="h-12 w-auto mb-4"
             />
