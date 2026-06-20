@@ -6,65 +6,75 @@ const columns = [
   { title: 'Our Team', text: "We're more than an agency – We're a family that knows how to balance hard work with fun!" },
 ]
 
+const socials = [
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/cularcreative/',
+    viewBox: '0 0 448 512',
+    path: 'M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z',
+  },
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/cularcreative/',
+    viewBox: '0 0 320 512',
+    path: 'M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z',
+  },
+  {
+    name: 'Linkedin',
+    href: 'https://www.linkedin.com/company/cular-creative/',
+    viewBox: '0 0 448 512',
+    path: 'M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z',
+  },
+]
+
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-linear-to-br from-primary to-secondary text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
-          <div>
+    <footer className="relative overflow-hidden bg-linear-to-t from-primary to-secondary text-white">
+      <div className="max-w-7xl mx-auto px-5 py-10 md:px-20 md:pt-40 md:pb-4">
+        <div className="flex flex-col gap-10 border-b border-secondary pb-10 lg:flex-row lg:gap-16">
+          <div className="lg:w-1/5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/logo-white.png"
-              alt="Cular Creative"
-              className="h-12 w-auto mb-4"
-            />
-            <p className="text-sm text-white/80">Your Brand's Marketing Team</p>
+            <img src="/images/logo-white.png" alt="Cular Creative" className="mb-4 h-auto w-2/3" />
+            <p className="text-sm text-cream">Your Brand's Marketing Team</p>
           </div>
 
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="font-display text-xl mb-3">{col.title}</h3>
-              <p className="text-sm text-white/80">{col.text}</p>
+          <div className="grid flex-1 grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {columns.map((col) => (
+              <div key={col.title}>
+                <h3 className="font-display text-xl font-bold mb-3">{col.title}</h3>
+                <p className="text-sm text-cream">{col.text}</p>
+              </div>
+            ))}
+
+            <div>
+              <p className="text-sm text-cream mb-4">
+                Curious about our world? Join our newsletter for exclusive content, special offers, and a dose of inspiration.
+              </p>
+              <NewsletterForm />
             </div>
-          ))}
-
-          <div>
-            <p className="text-sm text-white/80 mb-4">
-              Curious about our world? Join our newsletter for exclusive content, special offers, and a dose of inspiration.
-            </p>
-            <NewsletterForm />
           </div>
         </div>
 
-        <div className="border-t border-white/20 mt-16 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex gap-6 text-sm text-white/80">
-            <a href="/privacy" className="hover:text-white transition">Privacy & Terms</a>
-            <a href="/faq" className="hover:text-white transition">Frequently Asked Questions</a>
+        <div className="flex flex-col items-center gap-6 py-10 sm:flex-row sm:justify-between">
+          <div className="flex gap-6 font-display text-sm font-medium">
+            <a href="/privacy" className="hover:text-cream transition">Privacy & Terms</a>
+            <a href="/faq" className="hover:text-cream transition">Frequently Asked Questions</a>
           </div>
 
-          <div className="flex items-center gap-4 text-sm text-white/80">
+          <div className="flex items-center gap-3 font-display text-sm">
             <span>Follow Us:</span>
-            <a href="#" aria-label="Instagram" className="hover:text-white transition">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-              </svg>
-            </a>
-            <a href="#" aria-label="Facebook" className="hover:text-white transition">
-              <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
-                <path d="M22 12a10 10 0 1 0-11.5 9.95v-7.05H8v-2.9h2.5V9.8c0-2.47 1.47-3.84 3.72-3.84 1.08 0 2.21.19 2.21.19v2.43h-1.24c-1.23 0-1.61.76-1.61 1.55v1.87h2.74l-.44 2.9h-2.3v7.05A10 10 0 0 0 22 12z" />
-              </svg>
-            </a>
-            <a href="#" aria-label="LinkedIn" className="hover:text-white transition">
-              <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 9.5H5.67v9h2.67v-9zM7 8.3a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zM18.5 18.5v-5.1c0-2.73-1.46-4-3.41-4-1.57 0-2.27.86-2.66 1.47v-1.27h-2.66c.04.86 0 9.1 0 9.1h2.66v-5.08c0-.27.02-.55.1-.74.22-.55.73-1.13 1.58-1.13 1.12 0 1.57.85 1.57 2.1v4.85h2.82z" />
-              </svg>
-            </a>
+            {socials.map((s) => (
+              <a key={s.name} href={s.href} className="flex items-center gap-1.5 tracking-wide hover:text-cream transition">
+                <svg viewBox={s.viewBox} fill="currentColor" className="h-3.5 w-3.5">
+                  <path d={s.path} />
+                </svg>
+                {s.name}
+              </a>
+            ))}
           </div>
         </div>
 
-        <p className="text-center text-xs text-white/70 mt-8">
+        <p className="text-center font-display text-xs">
           COPYRIGHT © {new Date().getFullYear()} CULAR CREATIVE
         </p>
       </div>
